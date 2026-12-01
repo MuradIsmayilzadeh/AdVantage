@@ -1,9 +1,9 @@
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Manrope, Instrument_Serif } from "next/font/google";
 import Navbar from "./components/Navbar";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
-const display = Space_Grotesk({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-display" });
+const inter = Manrope({ subsets: ["latin"], weight: ["300", "400", "500", "600"] });
+const display = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-display" });
 
 export const metadata = {
   title: "AdVantage — Social media marketing",
