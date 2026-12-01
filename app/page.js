@@ -6,6 +6,28 @@ import samplePackages from "./lib/sample-packages";
 
 const stats = [["120+", "Brands grown"], ["4.8M", "Monthly reach"], ["3.2x", "Avg. engagement lift"]];
 
+const steps = [
+  ["01", "Discovery call", "We learn your goals, audience and competitors, and audit your current Instagram."],
+  ["02", "Strategy & calendar", "You get a content plan, visual direction and a monthly posting calendar to approve."],
+  ["03", "Create & publish", "Our team designs posts, edits reels, writes captions and publishes on schedule."],
+  ["04", "Measure & improve", "Clear reports every month. We keep what works and change what doesn't."],
+];
+
+// Sample quotes for the demo site: replace with real client testimonials before using it for a real business.
+const testimonials = [
+  { name: "Leyla H.", role: "Owner, boutique café", text: "Our Instagram finally looks like our café. Weekend reservations from Instagram doubled in three months." },
+  { name: "Tural M.", role: "Founder, fitness studio", text: "The reels they edit get more views than anything we made ourselves, and I don't spend evenings on content anymore." },
+  { name: "Nigar A.", role: "Marketing lead, retail brand", text: "Reporting is clear and honest. We know exactly which posts bring customers and what we pay for." },
+];
+
+const faq = [
+  ["How long until I see results?", "Most accounts see better engagement in the first month. Steady follower and sales growth usually takes two to three months of consistent posting."],
+  ["Do I need to sign a long contract?", "No. Packages are monthly and you can change or cancel before the next month starts."],
+  ["Who creates the content?", "Our designers and editors create it. If you have product photos or videos we use them; otherwise we plan a shoot with you."],
+  ["Can I approve posts before they go live?", "Yes. You approve the monthly calendar and can request changes to any post before it is published."],
+  ["Is ad spend included in the price?", "No. Package prices cover our work. Ad budgets for paid campaigns are agreed separately and paid directly to the platform."],
+];
+
 export default function Home() {
   const [packages, setPackages] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -14,7 +36,7 @@ export default function Home() {
 
   useEffect(() => {
     // Static builds (GitHub Pages) have no API: show the built-in packages.
-    if (process.env.NEXT_PUBLIC_STATIC_EXPORT) {
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") {
       setPackages(samplePackages);
       setIsLoading(false);
       return;
@@ -59,6 +81,58 @@ export default function Home() {
           ) : (
             <p className="lead">No packages are available right now.</p>
           )}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <span className="eyebrow">How it works</span>
+          <h2 className="h2">From first call to steady growth</h2>
+          <div className={styles.process}>
+            {steps.map(([n, title, text]) => (
+              <div key={n} className={`card ${styles.step}`}>
+                <span className={styles.stepNum}>{n}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <span className="eyebrow">Clients</span>
+          <h2 className="h2">What our clients say</h2>
+          <div className={styles.quotes}>
+            {testimonials.map((t) => (
+              <figure key={t.name} className={`card ${styles.quote}`}>
+                <blockquote>“{t.text}”</blockquote>
+                <figcaption>
+                  <span className={styles.avatar}>{t.name.charAt(0)}</span>
+                  <span><strong>{t.name}</strong><small>{t.role}</small></span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className={`container ${styles.faqWrap}`}>
+          <div>
+            <span className="eyebrow">FAQ</span>
+            <h2 className="h2">Questions, answered</h2>
+            <p className="lead">Can&apos;t find what you need? Send us a message and we&apos;ll reply within a day.</p>
+          </div>
+          <div className={styles.faq}>
+            {faq.map(([q, a]) => (
+              <details key={q} className={`card ${styles.faqItem}`}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

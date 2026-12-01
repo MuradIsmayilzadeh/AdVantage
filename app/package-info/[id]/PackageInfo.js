@@ -10,7 +10,7 @@ export default function PackageInfo({ id }) {
 
   useEffect(() => {
     // Static builds (GitHub Pages) have no API: read the built-in packages.
-    if (process.env.NEXT_PUBLIC_STATIC_EXPORT) {
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") {
       const found = samplePackages.find((p) => String(p.id) === String(id));
       setPkg(found || null);
       setStatus(found ? "ok" : "missing");

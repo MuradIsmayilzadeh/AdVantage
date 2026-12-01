@@ -7,6 +7,8 @@ const nextConfig = {
   images: {
     domains: ['pbs.twimg.com'],
   },
+  // Always defined so the browser bundle never reads an undefined process.env.
+  env: { NEXT_PUBLIC_STATIC_EXPORT: pagesBasePath ? '1' : '0' },
   ...(pagesBasePath && {
     output: 'export',
     basePath: pagesBasePath,
